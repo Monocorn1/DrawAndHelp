@@ -20,33 +20,6 @@ A Draw Steel helper app for players: your character sheet, combat and campaign n
 
 Uninstalling the app deletes its notes. Installing a newer version over it keeps them.
 
-## Build
-
-Open the folder in Android Studio, or run `bash gradlew assembleDebug` with the Android SDK installed.
-
-## Where things are
-
-`MainActivity.java` only shows the page. The whole interface is in `app/src/main/assets/www`:
-
-- `index.html`: the screens, without styles or logic
-- `css/`: `themes.css` has the colors and fonts; the others are named after the part they style
-- `js/`: one file per part. They are plain scripts that share their names, loaded in the order listed in `index.html`
-  - `base.js`, `storage.js`, `local-store.js`: helpers, and saving on the device
-  - `characters.js`, `navigation.js`, `options.js`, `look.js`, `start.js`: the first screen, the bottom bar, settings and start-up
-  - `notes.js`, `form.js`, `boards.js`, `folders.js`, `drag.js`, `links.js`: Notes, NPCs and Places
-  - `sheet-import.js`, `sheet.js`, `sheet-pages.js`, `counters.js`: Sheet and Combat
-  - `items.js`: coins and items
-- `lib/`: reading the sheet PDF (`sheet-reader.js`, `sheet-worker.js`) and the libraries it needs
-
-## Release a new version
-
-1. Raise `versionCode` by one and set `versionName` in `app/build.gradle`.
-2. Commit, then push a tag: `git tag v0.0.2 && git push origin v0.0.2`.
-
-GitHub Actions then builds the signed APK and adds it to a release. Without these secrets it skips that step, and the APK is added to the release by hand. It needs two repository secrets
-(**Settings > Secrets and variables > Actions**): `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD`.
-Always sign with the same key, or phones will refuse the update.
-
 ## Credits
 
 Themes and logo from Dungeons and Helpers. Fonts: Almendra, Source Serif 4 and Dancing Script, SIL Open Font License. PDF reading: PDF.js, text recognition: Tesseract, both Apache License 2.0.

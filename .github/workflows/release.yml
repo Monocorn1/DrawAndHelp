@@ -22,7 +22,7 @@ jobs:
         id: key
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::notice::No signing key in the repository secrets, so no APK was built (see README)."
+            echo "::notice::No signing key in the repository secrets, so no APK was built."
             exit 0
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
