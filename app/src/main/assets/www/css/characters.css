@@ -1,0 +1,29 @@
+/* The first screen. */
+#start{min-height:100vh;min-height:100dvh;padding:32px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#start img{flex:none;width:116px;height:145px;filter:drop-shadow(0 6px 12px #0008)}
+#start h1{margin-top:16px;font-size:2.5rem;text-align:center;color:var(--acc);letter-spacing:.01em}
+.orn{width:100%;display:flex;align-items:center;gap:10px;margin:14px 0}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+.orn::after{transform:scaleX(-1)}
+.orn svg{width:40px;height:14px;fill:var(--acc)}
+#start h2{margin:10px 0 14px;font-size:1.4rem;text-align:center}
+#pstate{margin:10px 0 0;color:var(--muted);text-align:center}
+#pstate:empty,#players:empty{display:none}
+#start form,#list{width:100%}
+#players{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px}
+#players li{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+#players a{flex:1;min-height:76px;padding:12px 4px 12px 16px;display:flex;flex-direction:column;justify-content:center;text-decoration:none;overflow-wrap:anywhere}
+#players a:active,.pedit:active{background:var(--hover)}
+#players b{font-size:1.3rem;line-height:1.2}
+#players span{color:var(--muted)}
+#players a:focus-visible,.pedit:focus-visible{outline-offset:-4px}
+.pedit{flex:none;width:56px;display:grid;place-items:center;border-radius:0;background:none;color:var(--muted)}
+#start label{display:block;margin-bottom:5px;font-weight:700}
+#start input{display:block;width:100%;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;font-size:max(16px,1.1rem)}
+.err{margin:5px 0 0;color:var(--acc)}
+.field{margin-bottom:16px}
+.main{width:100%;min-height:52px;padding:0 18px;background:var(--acc);color:var(--on);font-weight:700}
+.main:disabled{opacity:.5;cursor:default}
+.plain{width:100%;margin-top:6px;background:none;color:var(--muted)}
+#pdelbox{margin-top:18px;padding-top:12px;border-top:1px solid var(--edge)}
+#pdelask{margin:0 0 10px;overflow-wrap:anywhere}

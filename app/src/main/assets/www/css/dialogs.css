@@ -1,0 +1,56 @@
+/* Sticky note, forms, questions, the @ list, previews and the message at the bottom. */
+dialog{width:min(440px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;background:var(--note);color:var(--on);color-scheme:light;overflow:hidden auto;box-shadow:0 24px 48px -16px #000c}
+dialog::backdrop{background:#000a}
+dialog :focus-visible{outline-color:var(--on)}
+#etitle,#text{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;outline:none}
+#etitle{padding:22px 20px 0;font-size:max(16px,1.4rem);font-weight:700}
+#text{min-height:34dvh;max-height:45dvh;overflow-y:auto;padding:10px 20px;resize:none;field-sizing:content;font-size:max(16px,1.1rem)}
+#etitle::placeholder,#text::placeholder{color:inherit;opacity:.75}
+#need{margin:0;padding:4px 20px 0;font-weight:700;color:#8a0f1f}
+.tools{display:flex;align-items:center;gap:4px;padding:4px 8px 10px 20px}
+#saved{margin:0 auto 0 0}
+#edel,#done{padding:0 12px;background:none}
+#move{display:block;padding:0 20px 4px}
+#efolder,#nfolder{min-height:44px;max-width:100%;padding:4px 8px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit;font:inherit;font-size:max(16px,1rem)}
+#efolder option,#nfolder option{background:#fff;color:#222}
+#fdlg,#ndlg,#sdlg,.ask{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);color:var(--ink);color-scheme:dark}
+#fdlg :focus-visible,#ndlg :focus-visible,#sdlg :focus-visible,.ask :focus-visible{outline-color:var(--acc)}
+#fdlg h2,#ndlg h2,#sdlg h2,.ask h2{margin-bottom:14px;font-size:1.4rem;overflow-wrap:anywhere}
+.ask h2{margin-bottom:8px;font-size:1.25rem;line-height:1.3}
+.ask p{margin:0;color:var(--muted)}
+#fdlg label,#ndlg label,#sdlg label{display:block;margin-bottom:5px;font-weight:700}
+#fdlg input,#ndlg input,#ndlg textarea,#sdlg input:not([type=checkbox]),#sdlg textarea{display:block;width:100%;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;font-size:max(16px,1.1rem)}
+.fbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.fbtns button{padding:0 16px;background:none}
+#ndlg,#sdlg{overflow-y:auto}
+#sdlg textarea{resize:none;field-sizing:content;max-height:50dvh}
+#sdlg .tick{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:400}
+#sdlg .tick input{width:22px;height:22px;accent-color:var(--acc)}
+#sfields p{margin:0 0 12px;color:var(--muted)}
+#nplace{resize:none;field-sizing:content;max-height:96px;line-height:1.5}
+#ndlg #ntext{max-height:34dvh;resize:none;field-sizing:content;min-height:110px}
+#ndlg ::placeholder{color:var(--muted);opacity:1}
+#fcancel,#fno,#ncancel,#scancel{margin-left:auto}
+#fsave,#fyes,#nsave,#ssave{background:var(--acc);color:var(--on);font-weight:700}
+#done{font-weight:700}
+.ta{position:relative}
+.links{position:absolute;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;color:transparent;border:0 solid transparent;pointer-events:none}
+.links .ref{pointer-events:auto;border-radius:3px;background:var(--card);color:var(--acc);-webkit-tap-highlight-color:transparent}
+#editor .links .ref{background:color-mix(in srgb,var(--note),var(--on) 12%);color:var(--on);font-weight:inherit}
+.pick{position:fixed;z-index:6;width:min(300px,calc(100vw - 32px));max-height:212px;overflow-y:auto;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--ink);font-size:max(16px,1rem);box-shadow:0 10px 28px #000a}
+.pick button{width:100%;display:flex;align-items:center;gap:9px;padding:6px 10px;background:none;text-align:start;overflow-wrap:anywhere}
+.pick button[aria-selected=true]{background:var(--hover)}
+.pick small{margin-left:auto;flex:none;font-size:.9em;color:var(--muted)}
+.pick p{margin:0;padding:8px 10px;color:var(--muted)}
+.ico{flex:none;width:1.25em;height:1.25em;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#peek{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);color:var(--ink);color-scheme:dark;overflow-y:auto}
+#peek :focus-visible{outline-color:var(--acc)}
+.pk+.pk{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.pk .what{margin:0 0 4px;display:flex;align-items:center;gap:7px;color:var(--muted)}
+.pk h2{font-size:1.5rem;color:var(--acc);overflow-wrap:anywhere}
+.pk .at{margin:4px 0 0;color:var(--muted);overflow-wrap:anywhere}
+.pk .body{margin:10px 0 0;max-height:42dvh;overflow-y:auto;white-space:pre-line;overflow-wrap:anywhere}
+.pk .fbtns{justify-content:flex-end}
+.pk .fbtns .go{padding:0 18px;background:var(--acc);color:var(--on);font-weight:700}
+#toast{position:fixed;z-index:3;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--ink);box-shadow:0 8px 24px #0009}
+#toast button{flex:none;padding:0 12px;background:none;color:var(--acc);font-weight:700}

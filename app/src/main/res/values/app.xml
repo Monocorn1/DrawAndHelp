@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Draw and Help</string>
+    <!-- Night watch, the default theme, shown until the page sets the picked theme's colors -->
+    <color name="bg">#161A25</color>
+    <color name="card">#2D3548</color>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/card</item>
+    </style>
+</resources>

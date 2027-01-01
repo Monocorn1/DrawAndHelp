@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signing comes from keystore.properties (on your computer) or from the
+// KEYSTORE_* environment variables (GitHub Actions). Neither is in the repo.
+def keys = new Properties()
+def keysFile = rootProject.file('keystore.properties')
+if (keysFile.exists()) keysFile.withInputStream { keys.load(it) }
+def storePath = keys['storeFile'] ?: System.getenv('KEYSTORE_FILE')
+def storePass = keys['password'] ?: System.getenv('KEYSTORE_PASSWORD')
+
+android {
+    namespace 'app.drawandhelp'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.drawandhelp'
+        minSdk 26
+        targetSdk 34
+        // Raise both for every release: Android only installs an update with a higher versionCode.
+        versionCode 27
+        versionName '0.0.1'
+    }
+
+    signingConfigs {
+        release {
+            if (storePath && storePass) {
+                storeFile rootProject.file(storePath)
+                storePassword storePass
+                keyAlias 'thenoter'
+                keyPassword storePass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig storePath && storePass ? signingConfigs.release : null
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint { checkReleaseBuilds false }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Draw and Help</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/characters.css">
+<link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/boards.css">
+<link rel="stylesheet" href="css/options.css">
+<link rel="stylesheet" href="css/dialogs.css">
+<link rel="stylesheet" href="css/sheet.css">
+<link rel="stylesheet" href="css/items.css">
+<script src="js/local-store.js"></script>
+<script src="js/look.js"></script>
+</head>
+<body>
+<div id="app">
+<main id="start">
+<img src="logo.svg" alt="">
+<h1>Draw and Help</h1>
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 40 14"><path d="M20 1l6 6-6 6-6-6zM5 4.5L7.5 7 5 9.500 2.500 7zM35 4.500L37.500 7 35 9.500 32.500 7z"/></svg></div>
+<p id="pstate" role="status">Loading…</p>
+<div id="list" hidden>
+<ul id="players"></ul>
+<button type="button" class="main" id="pnew">New character</button>
+</div>
+<form id="pform" novalidate hidden>
+<h2 id="pftitle" tabindex="-1">New character</h2>
+<div class="field"><label for="pname">Character name</label><input id="pname" maxlength="60" autocomplete="off" aria-describedby="pname-err"><p class="err" id="pname-err" role="alert" hidden>Enter a character name.</p></div>
+<div class="field"><label for="pcamp">Campaign name</label><input id="pcamp" maxlength="80" autocomplete="off" aria-describedby="pcamp-err"><p class="err" id="pcamp-err" role="alert" hidden>Enter a campaign name.</p></div>
+<button class="main" id="psave">Create character</button>
+<button type="button" class="plain" id="pcancel">Cancel</button>
+<div id="pdelbox"><p id="pdelask" role="status" hidden></p><button type="button" class="plain" id="pdel">Delete character</button></div>
+</form>
+</main>
+
+<div id="inside" hidden>
+<header>
+<div class="bar"><img src="logo.svg" alt=""><div class="brand"><b>Draw and Help</b><span>Draw Steel helper app</span></div><a class="switch" href="#start">Switch</a></div>
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 40 14"><path d="M20 1l6 6-6 6-6-6zM5 4.5L7.5 7 5 9.500 2.500 7zM35 4.500L37.500 7 35 9.500 32.500 7z"/></svg></div>
+</header>
+<main>
+<section id="sheet" hidden>
+<h1 id="stitle" class="sr" tabindex="-1">Sheet</h1>
+<div class="acts"><button type="button" class="lead" id="simport" disabled>Import sheet</button><button type="button" class="second" id="sopen" hidden>Open PDF</button><button type="button" class="second" id="sdel" hidden>Delete sheet</button></div>
+<input type="file" id="sfile" accept="application/pdf,.pdf" hidden>
+<p id="sstate" role="status"></p>
+<div id="sbody"></div>
+</section>
+<section id="combat" hidden>
+<h1 id="ctitle" class="sr" tabindex="-1">Combat</h1>
+<p id="cstate" role="status"></p>
+<div class="acts"><a class="lead tosheet" id="cgo" hidden>Go to Sheet</a></div>
+<div id="cbody"></div>
+</section>
+<section id="notes">
+<h1 id="ntitle" class="sr" tabindex="-1">Notes</h1>
+<div class="acts"><button type="button" class="lead" id="add" disabled>Add notes</button><button type="button" class="second" id="addf" disabled>Add folder</button></div>
+<p id="state" role="status">Loading your notes…</p>
+<div class="board" id="folders"></div>
+</section>
+<section id="npcs" hidden>
+<h1 id="npctitle" class="sr" tabindex="-1">NPCs</h1>
+<div class="acts"><button type="button" class="lead" id="addn" disabled>Add NPC</button><button type="button" class="second" id="addnf" disabled>Add folder</button></div>
+<p id="nstate" role="status"></p>
+<div class="board" id="nfolders"></div>
+</section>
+<section id="places" hidden>
+<h1 id="ltitle" class="sr" tabindex="-1">Places</h1>
+<div class="acts"><button type="button" class="lead" id="addl" disabled>Add place</button><button type="button" class="second" id="addlf" disabled>Add folder</button></div>
+<p id="lstate" role="status"></p>
+<div class="board" id="lfolders"></div>
+</section>
+<section id="items" hidden>
+<h1 id="ititle" class="sr" tabindex="-1">Items</h1>
+<div id="coins" role="group" aria-label="Coins"></div>
+<div class="acts"><button type="button" class="lead" id="addi" disabled>Add item</button></div>
+<p id="istate" role="status"></p>
+<ul id="things" class="cards info"></ul>
+</section>
+<section id="options" hidden>
+<h1 id="otitle" class="sr" tabindex="-1">Options</h1>
+<section><h2 id="o-size">Font size</h2><div class="osize" role="group" aria-labelledby="o-size"><button type="button" id="smaller" aria-label="Smaller text"><span style="font-size:18px">A</span></button><output id="osize" aria-live="polite"></output><button type="button" id="larger" aria-label="Larger text"><span style="font-size:30px">A</span></button></div></section>
+<section><h2 id="o-font">Font</h2><div class="ofonts" role="group" aria-labelledby="o-font">
+<button type="button" class="f-fantasy" data-look="font" value="fantasy"><b>Fantasy</b><span>Roll 2d6 + 3 for initiative</span></button>
+<button type="button" class="f-book" data-look="font" value="book"><b>Book</b><span>Roll 2d6 + 3 for initiative</span></button>
+<button type="button" class="f-pen" data-look="font" value="pen"><b>Fountain pen</b><span>Roll 2d6 + 3 for initiative</span></button>
+</div></section>
+<section><h2 id="o-theme">Theme</h2><div class="othemes" role="group" aria-labelledby="o-theme">
+<button type="button" class="t-tavern" data-look="theme" value="tavern"><span class="odemo" aria-hidden="true"><i></i><i></i><em></em></span><b>Tavern</b></button>
+<button type="button" class="t-wine" data-look="theme" value="wine"><span class="odemo" aria-hidden="true"><i></i><i></i><em></em></span><b>Red wine</b></button>
+<button type="button" class="t-forest" data-look="theme" value="forest"><span class="odemo" aria-hidden="true"><i></i><i></i><em></em></span><b>Old forest</b></button>
+<button type="button" class="t-night" data-look="theme" value="night"><span class="odemo" aria-hidden="true"><i></i><i></i><em></em></span><b>Night watch</b></button>
+</div></section>
+<p class="hint">Saved on this device only.</p>
+<button type="button" id="oreset">Reset to default</button>
+</section>
+</main>
+<div id="shade" hidden></div>
+<nav aria-label="Main">
+<a data-tab="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8 17.500a4 4 0 0 1 8 0"/></svg>Sheet</a>
+<a data-tab="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>Notes</a>
+<a data-tab="combat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5l11 11M20 3.5l-11 11M12.500 17l4.500-4.500M14.800 14.800L20 20M11.500 17L7 12.500M9.200 14.800L4 20"/></svg>Combat</a>
+<button type="button" id="more" aria-expanded="false" aria-controls="rest"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button>
+<div id="rest" hidden>
+<a data-tab="npc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm-8 9a8 8 0 0 1 16 0"/></svg>NPCs</a>
+<a data-tab="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.2-7-11.5a7 7 0 0 1 14 0c0 5.300-7 11.500-7 11.500zM12 7.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/></svg>Places</a>
+<a data-tab="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21a2.500 2.500 0 0 1-2.500-2.500V11a8.500 8.500 0 0 1 17 0v7.500A2.500 2.500 0 0 1 18 21zM9 4V3a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 3v1M3.500 12.500h17M10 12.500v3.500h4v-3.500"/></svg>Items</a>
+<a data-tab="options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8M15 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM9 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>Options</a>
+</div>
+</nav>
+</div>
+</div>
+
+<dialog id="editor" aria-label="Note">
+<input id="etitle" maxlength="200" autocomplete="off" aria-label="Note title" placeholder="Title" aria-describedby="need">
+<p id="need" role="alert" hidden>Give the note a title first.</p>
+<div class="ta"><textarea id="text" maxlength="50000" aria-label="Note text" placeholder="Write something… Type @ to link"></textarea><div class="links"></div></div>
+<label id="move" hidden>Folder <select id="efolder"></select></label>
+<div class="tools"><p id="saved" role="status"></p><button type="button" id="edel">Delete</button><button type="button" id="done">Done</button></div>
+</dialog>
+<dialog id="fdlg" aria-labelledby="fdtitle">
+<form id="fform" novalidate>
+<h2 id="fdtitle">New folder</h2>
+<label for="fname">Folder name</label>
+<input id="fname" maxlength="60" autocomplete="off" aria-describedby="fname-err">
+<p class="err" id="fname-err" role="alert" hidden>Enter a folder name.</p>
+<div class="fbtns"><button type="button" id="fcancel">Cancel</button><button id="fsave">Add folder</button></div>
+</form>
+</dialog>
+<dialog id="ndlg" aria-labelledby="ndtitle">
+<form id="nform" novalidate>
+<h2 id="ndtitle" tabindex="-1">New NPC</h2>
+<div class="field"><label for="nname">Name</label><input id="nname" maxlength="100" autocomplete="off" aria-describedby="nname-err"><p class="err" id="nname-err" role="alert" hidden>Enter a name.</p></div>
+<div class="field" id="nwhere"><label for="nplace">Location</label><div class="ta"><textarea id="nplace" rows="1" maxlength="120" autocomplete="off" placeholder="Where you met them"></textarea><div class="links"></div></div></div>
+<div class="field"><label for="ntext" id="ntextl">Notes</label><div class="ta"><textarea id="ntext" rows="4" maxlength="50000" placeholder="Type @ to link"></textarea><div class="links"></div></div></div>
+<div id="nmove" hidden><label for="nfolder">Folder</label><select id="nfolder"></select></div>
+<div class="fbtns"><button type="button" id="ncancel">Cancel</button><button id="nsave">Add NPC</button></div>
+</form>
+</dialog>
+<dialog id="peek" aria-label="Preview"><div id="pkbody"></div></dialog>
+<dialog id="viewer" aria-label="Sheet pages">
+<div id="vpan" tabindex="0" role="region" aria-label="Sheet pages, scroll to move"><div id="vpages"></div></div>
+<div id="vbar"><button type="button" id="vout" aria-label="Zoom out">−</button><button type="button" id="vin" aria-label="Zoom in">+</button><button type="button" id="vclose">Close</button></div>
+</dialog>
+<dialog id="sdlg" aria-labelledby="sdtitle">
+<form id="sform" novalidate>
+<h2 id="sdtitle" tabindex="-1"></h2>
+<div id="sfields"></div>
+<div class="fbtns"><button type="button" id="scancel">Cancel</button><button id="ssave">Save</button></div>
+</form>
+</dialog>
+<dialog id="fdrop" class="ask" aria-labelledby="fask" aria-describedby="fkeep">
+<h2 id="fask"></h2>
+<p id="fkeep"></p>
+<div class="fbtns"><button type="button" id="fno">Cancel</button><button type="button" id="fyes">Delete</button></div>
+</dialog>
+<div id="toast" role="status" hidden><span id="tmsg"></span><button type="button" id="tact"></button></div>
+
+<script src="js/base.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/links.js"></script>
+<script src="js/boards.js"></script>
+<script src="js/folders.js"></script>
+<script src="js/drag.js"></script>
+<script src="js/sheet-import.js"></script>
+<script src="js/counters.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/sheet-pages.js"></script>
+<script src="js/items.js"></script>
+<script src="js/form.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/options.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>
